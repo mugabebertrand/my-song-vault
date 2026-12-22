@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../api";
 
 function Playlists() {
   const [playlists, setPlaylists] = useState([]);
@@ -13,7 +14,7 @@ function Playlists() {
   }, [token]);
 
   function fetchPlaylists() {
-    fetch("http://localhost:5000/api/playlists", {
+    fetch(`${API_URL}/api/playlists`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())
@@ -31,7 +32,7 @@ function Playlists() {
       setError("Please enter a playlist name.");
       return;
     }
-    fetch("http://localhost:5000/api/playlists", {
+    fetch(`${API_URL}/api/playlists`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -52,7 +53,7 @@ function Playlists() {
   }
 
   function handleDelete(id) {
-    fetch(`http://localhost:5000/api/playlists/${id}`, {
+    fetch(`${API_URL}/api/playlists/${id}`, {
       method: "DELETE",
       headers: { Authorization: `Bearer ${token}` },
     })

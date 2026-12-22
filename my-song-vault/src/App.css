@@ -233,7 +233,8 @@ h1 {
   margin-bottom: 8px;
 }
 
-.add-song-form input {
+.add-song-form input,
+.add-song-form textarea {
   padding: 11px 14px;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
@@ -243,9 +244,38 @@ h1 {
   background: #f7fafc;
 }
 
-.add-song-form input:focus {
+.add-song-form input:focus,
+.add-song-form textarea:focus {
   border-color: #4fc3f7;
   box-shadow: 0 0 0 3px rgba(79,195,247,0.15);
+}
+
+.add-song-form textarea {
+  font-family: inherit;
+  resize: vertical;
+}
+
+.song-details {
+  margin-top: 10px;
+}
+
+.song-details summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.song-details h4 {
+  margin: 10px 0 4px;
+}
+
+.song-details pre {
+  white-space: pre-wrap;
+  font-family: inherit;
+  background: #f7fafc;
+  padding: 8px 10px;
+  border-radius: 8px;
+  max-height: 240px;
+  overflow-y: auto;
 }
 
 .form-error {

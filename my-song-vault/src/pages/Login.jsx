@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../api";
 
 function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
@@ -14,7 +15,7 @@ function Login() {
     e.preventDefault();
     setError("");
 
-    fetch("https://my-song-vault.onrender.com/api/auth/login", {
+    fetch(`${API_URL}/api/auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(form),

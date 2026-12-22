@@ -1,10 +1,14 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "../api";
 
 const emptyForm = {
   title: "",
   artist: "",
   performer: "",
   youtubeUrl: "",
+  songKey: "",
+  chords: "",
+  lyrics: "",
 };
 
 function Songs() {
@@ -25,7 +29,7 @@ function Songs() {
   }, []);
 
   function fetchSongs() {
-    fetch("https://my-song-vault.onrender.com/api/songs", {
+    fetch(`${API_URL}/api/songs`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())
@@ -34,7 +38,7 @@ function Songs() {
   }
 
   function fetchPlaylists() {
-    fetch("https://my-song-vault.onrender.com/api/playlists", {
+    fetch(`${API_URL}/api/playlists`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())
@@ -43,7 +47,7 @@ function Songs() {
   }
 
   function handleAddToPlaylist(songId, playlistId) {
-    fetch(`https://my-song-vault.onrender.com/api/playlists/${playlistId}/songs`, {
+    fetch(`${API_URL}/api/playlists/${playlistId}/songs`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -71,7 +75,7 @@ function Songs() {
       return;
     }
     setError("");
-    fetch("https://my-song-vault.onrender.com/api/songs", {
+    fetch(`${API_URL}/api/songs`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -89,7 +93,7 @@ function Songs() {
   }
 
   function handleDelete(id) {
-    fetch(`https://my-song-vault.onrender.com/api/songs/${id}`, {
+    fetch(`${API_URL}/api/songs/${id}`, {
       method: "DELETE",
       headers: { Authorization: `Bearer ${token}` },
     })
@@ -98,7 +102,7 @@ function Songs() {
   }
 
   function handleFavorite(id) {
-    fetch(`https://my-song-vault.onrender.com/api/songs/${id}/favorite`, {
+    fetch(`${API_URL}/api/songs/${id}/favorite`, {
       method: "PATCH",
       headers: { Authorization: `Bearer ${token}` },
     })
@@ -151,6 +155,9 @@ function Songs() {
           <input name="artist" placeholder="Artist *" value={form.artist} onChange={handleChange} />
           <input name="performer" placeholder="Performer (optional)" value={form.performer} onChange={handleChange} />
           <input name="youtubeUrl" placeholder="YouTube URL" value={form.youtubeUrl} onChange={handleChange} />
+          <input name="songKey" placeholder="Key (for example G or Bm)" value={form.songKey} onChange={handleChange} />
+          <textarea name="chords" placeholder="Chords (for example G - D - Em - C)" rows={3} value={form.chords} onChange={handleChange} />
+          <textarea name="lyrics" placeholder="Lyrics" rows={6} value={form.lyrics} onChange={handleChange} />
           <button type="submit" className="btn-primary">Save Song</button>
         </form>
       )}
@@ -195,6 +202,25 @@ function Songs() {
             </div>
             <p><strong>Artist:</strong> {song.artist}</p>
             {song.performer && <p><strong>Performer:</strong> {song.performer}</p>}
+            {song.songKey && <p><strong>Key:</strong> {song.songKey}</p>}
+
+            {(song.chords || song.lyrics) && (
+              <details className="song-details">
+                <summary>Chords &amp; lyrics</summary>
+                {song.chords && (
+                  <>
+                    <h4>Chords</h4>
+                    <pre>{song.chords}</pre>
+                  </>
+                )}
+                {song.lyrics && (
+                  <>
+                    <h4>Lyrics</h4>
+                    <pre>{song.lyrics}</pre>
+                  </>
+                )}
+              </details>
+            )}
 
             {addingToPlaylist === song._id ? (
               <div style={{ marginTop: "10px" }}>

@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { useParams } from "react-router-dom";
+import { API_URL } from "../api";
 
 function PlaylistDetail() {
   const { id } = useParams();
@@ -10,7 +11,7 @@ function PlaylistDetail() {
   const token = localStorage.getItem("token");
 
   useEffect(() => {
-    fetch(`https://my-song-vault.onrender.com/api/playlists/${id}`, {
+    fetch(`${API_URL}/api/playlists/${id}`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())
@@ -62,7 +63,7 @@ function PlaylistDetail() {
   }, [currentIndex, playlist]);
 
   function handleRemoveSong(songId) {
-    fetch(`https://my-song-vault.onrender.com/api/playlists/${id}/songs/${songId}`, {
+    fetch(`${API_URL}/api/playlists/${id}/songs/${songId}`, {
       method: "DELETE",
       headers: { Authorization: `Bearer ${token}` },
     })

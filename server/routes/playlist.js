@@ -6,8 +6,6 @@ const auth = require("../middleware/auth");
 // Get all playlists for logged-in user
 router.get("/", auth, async (req, res) => {
   try {
-    console.log("USER FROM TOKEN:", req.user);
-
     const userId = req.user.id || req.user._id;
 
     const playlists = await Playlist.find({ user: userId }).populate("songs");
@@ -21,9 +19,6 @@ router.get("/", auth, async (req, res) => {
 // Create a new playlist
 router.post("/", auth, async (req, res) => {
   try {
-    console.log("CREATE PLAYLIST BODY:", req.body);
-    console.log("USER FROM TOKEN:", req.user);
-
     const userId = req.user.id || req.user._id;
 
     if (!req.body.name) {

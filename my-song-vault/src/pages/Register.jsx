@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../api";
 
 function Register() {
   const [form, setForm] = useState({ username: "", email: "", password: "" });
@@ -14,7 +15,7 @@ function Register() {
     e.preventDefault();
     setError("");
 
-    fetch("https://my-song-vault.onrender.com/api/auth/register", {
+    fetch(`${API_URL}/api/auth/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(form),

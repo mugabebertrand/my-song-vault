@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "../api";
 
 function Favorites() {
   const [favorites, setFavorites] = useState([]);
   const token = localStorage.getItem("token");
 
   useEffect(() => {
-    fetch("https://my-song-vault.onrender.com/api/songs", {
+    fetch(`${API_URL}/api/songs`, {
       headers: { Authorization: `Bearer ${token}` },
     })
       .then((res) => res.json())
@@ -14,7 +15,7 @@ function Favorites() {
   }, []);
 
   function handleUnfavorite(id) {
-    fetch(`https://my-song-vault.onrender.com/api/songs/${id}/favorite`, {
+    fetch(`${API_URL}/api/songs/${id}/favorite`, {
       method: "PATCH",
       headers: { Authorization: `Bearer ${token}` },
     })
