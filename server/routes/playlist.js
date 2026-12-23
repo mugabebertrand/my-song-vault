@@ -12,7 +12,7 @@ router.get("/", auth, async (req, res) => {
     res.json(playlists);
   } catch (err) {
     console.error("GET PLAYLIST ERROR:", err);
-    res.status(500).json({ message: "Server error", error: err.message });
+    res.status(500).json({ message: "Server error" });
   }
 });
 
@@ -36,7 +36,7 @@ router.post("/", auth, async (req, res) => {
     res.status(201).json(playlist);
   } catch (err) {
     console.error("CREATE PLAYLIST ERROR:", err);
-    res.status(500).json({ message: "Server error", error: err.message });
+    res.status(500).json({ message: "Server error" });
   }
 });
 
@@ -60,7 +60,7 @@ router.post("/:id/songs", auth, async (req, res) => {
     res.json(playlist);
   } catch (err) {
     console.error("ADD SONG TO PLAYLIST ERROR:", err);
-    res.status(500).json({ message: "Server error", error: err.message });
+    res.status(500).json({ message: "Server error" });
   }
 });
 
@@ -77,7 +77,7 @@ router.delete("/:id", auth, async (req, res) => {
     res.json({ message: "Playlist deleted" });
   } catch (err) {
     console.error("DELETE PLAYLIST ERROR:", err);
-    res.status(500).json({ message: "Server error", error: err.message });
+    res.status(500).json({ message: "Server error" });
   }
 });
 // Get a single playlist

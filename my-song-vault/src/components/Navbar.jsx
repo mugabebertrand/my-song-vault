@@ -20,7 +20,10 @@ function Navbar() {
       {token ? (
         <button onClick={handleLogout} className="btn-logout">Logout</button>
       ) : (
-        <Link to="/login">Login</Link>
+        <>
+  <Link to="/login">Login</Link>
+  <Link to="/register">Register</Link>
+</>
       )}
     </nav>
   );
